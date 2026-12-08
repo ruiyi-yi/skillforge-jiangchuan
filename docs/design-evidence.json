@@ -1,0 +1,53 @@
+{
+  "contract": "设备维护工作台：让新员工在无开发者提示时完成首层附着故障的受控排查，同时保留资深技师审核、证据回链和安全升级。目标视口为 1440x1000 桌面和 390x844 手机。",
+  "targetViewports": [
+    "1440x1000",
+    "390x844"
+  ],
+  "accessibility": {
+    "status": "pass",
+    "evidence": "Playwright 检查键盘 Tab 可移出 body 并进入原生控件；按钮、输入框和危险操作均有可见文字；页面支持 prefers-reduced-motion。"
+  },
+  "responsive": {
+    "status": "pass",
+    "evidence": "在 1440x1000 与 390x844 两个目标视口截图；Playwright 检查 documentElement 无水平溢出，卡片与操作区在手机端重新堆叠。"
+  },
+  "contentStates": {
+    "loading": {
+      "status": "pass",
+      "evidence": "分析访谈时显示经验解析遮罩，列出 ASR、抽取和安全边界三步进度。"
+    },
+    "empty": {
+      "status": "pass",
+      "evidence": "现场证据尚未选择时保留空的添加区，用户可通过“添加现场证据”或使用演示录音继续。"
+    },
+    "error": {
+      "status": "pass",
+      "evidence": "麦克风不可用或权限被拒绝时提示切换为稳定的演示录音，不阻断后续演示。"
+    },
+    "partial": {
+      "status": "pass",
+      "evidence": "诊断中用户回答“不知道”时，Agent 给出可执行的观察方式，并保留未确认信息，不直接跳到结论。"
+    },
+    "success": {
+      "status": "pass",
+      "evidence": "首层验证通过后显示绿色结果，并记录 Skill 版本、会话证据和进入质量看板的下一步。"
+    },
+    "permission": {
+      "status": "not-applicable",
+      "reason": "当前为无登录交互 Demo，不包含账号、角色申请或组织权限页面；危险操作的授权边界由安全门展示。"
+    }
+  },
+  "renderedEvidence": [
+    {
+      "viewport": "1440x1000",
+      "artifact": "demo-screenshots/01-工作台.png",
+      "observation": "桌面首页首先呈现真实设备故障问题，右侧为故障记录档案；操作按钮、指标与流程门均无横向溢出。"
+    },
+    {
+      "viewport": "390x844",
+      "artifact": "demo-screenshots/mobile-overview.png",
+      "observation": "手机端保留同一信息层级，导航可横向浏览，英雄区、指标、质量门和最近会话依次堆叠。"
+    }
+  ]
+}

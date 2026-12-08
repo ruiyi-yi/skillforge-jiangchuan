@@ -1,0 +1,719 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SkillForge 匠传：把资深技师的隐性经验变成可安装、可执行的工业 Skill。">
+  <title>SkillForge 匠传 · 工业经验 Skill 化 Demo</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2307867c'/%3E%3Cpath d='M17 20L45 38M19 46L46 25' stroke='white' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#overview" aria-label="返回 SkillForge 首页">
+        <span class="brand-mark" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </span>
+        <span>
+          <strong>SkillForge</strong>
+          <small>匠传 · 设备经验工作台</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="主导航">
+        <button type="button" class="nav-item active" data-page="overview">
+          <span class="nav-icon" aria-hidden="true">⌂</span>
+          <span>工作台</span>
+        </button>
+        <button type="button" class="nav-item" data-page="capture">
+          <span class="nav-icon" aria-hidden="true">◉</span>
+          <span>经验采集</span>
+        </button>
+        <button type="button" class="nav-item" data-page="review">
+          <span class="nav-icon" aria-hidden="true">◇</span>
+          <span>卡片审核</span>
+        </button>
+        <button type="button" class="nav-item" data-page="skills">
+          <span class="nav-icon" aria-hidden="true">▣</span>
+          <span>Skill 工坊</span>
+        </button>
+        <button type="button" class="nav-item" data-page="diagnosis">
+          <span class="nav-icon" aria-hidden="true">◎</span>
+          <span>现场诊断</span>
+        </button>
+        <button type="button" class="nav-item" data-page="analytics">
+          <span class="nav-icon" aria-hidden="true">▥</span>
+          <span>质量评测</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-note">
+        <div class="pulse-dot"></div>
+        <div>
+          <strong>CodeArts 已连接</strong>
+          <span>仓库 · Pipeline · Agent</span>
+        </div>
+      </div>
+
+      <div class="profile-chip">
+        <div class="avatar">匠</div>
+        <div>
+          <strong>匠传演示团队</strong>
+          <span>厦门大学 · MVP 环境</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-title">
+          <span class="environment-badge">演示</span>
+          <span id="topbarTitle">工作台</span>
+        </div>
+        <div class="topbar-actions">
+          <span class="demo-disclaimer">演示数据 · 非现场实测</span>
+          <button type="button" class="button button-ghost" id="autoDemoButton">
+            <span aria-hidden="true">▶</span> 自动演示
+          </button>
+          <a class="button button-primary" href="#diagnosis">进入诊断</a>
+        </div>
+      </header>
+
+      <div class="page-container" id="pageContainer">
+        <section class="page active" data-page="overview" aria-labelledby="overviewTitle">
+          <div class="hero-panel">
+            <div class="hero-copy">
+              <div class="eyebrow">设备经验 · FDM-3D-01</div>
+              <h1 id="overviewTitle">设备出了故障，<br>下一步该看哪里？</h1>
+              <p>资深技师完成一次故障复盘，系统把它整理成经过审核的故障卡片与 Skill。新员工在现场按证据排查，不再从手册第一页开始猜。</p>
+              <div class="hero-actions">
+                <button type="button" class="button button-primary button-large" data-go="capture">记录一次故障</button>
+                <button type="button" class="button button-secondary button-large" data-go="diagnosis">以新员工身份排查</button>
+              </div>
+            </div>
+            <div class="hero-visual" aria-label="一张来自现场的设备故障记录">
+              <div class="dossier-shadow"></div>
+              <article class="field-dossier">
+                <div class="dossier-tab">设备故障记录 03</div>
+                <div class="dossier-head">
+                  <span>FDM-3D-01</span>
+                  <span>2026.12.08</span>
+                </div>
+                <h2>首层不粘</h2>
+                <div class="dossier-rule"></div>
+                <dl>
+                  <div><dt>先检查</dt><dd>平台清洁度</dd></div>
+                  <div><dt>判断依据</dt><dd>首层是否连续、略压扁</dd></div>
+                  <div><dt>验证证据</dt><dd>首层照片</dd></div>
+                </dl>
+                <div class="dossier-evidence">
+                  <div class="mini-layer failed"><span></span><span></span><span></span></div>
+                  <div class="mini-layer passed"><span></span><span></span><span></span></div>
+                </div>
+                <div class="dossier-stamp">停止条件<br><strong>刮床 / 异味</strong></div>
+                <div class="dossier-sign">审核：林工 · Skill v1.0</div>
+              </article>
+            </div>
+          </div>
+
+          <div class="metric-grid">
+            <article class="metric-card">
+              <div class="metric-icon teal">卡</div>
+              <div>
+                <span>已审核故障卡片</span>
+                <strong>20</strong>
+                <small>覆盖 FDM-3D-01 · 100% 已审核</small>
+              </div>
+            </article>
+            <article class="metric-card">
+              <div class="metric-icon blue">S</div>
+              <div>
+                <span>可安装 Skill</span>
+                <strong>05</strong>
+                <small>最近发布：首层附着诊断 v1.0</small>
+              </div>
+            </article>
+            <article class="metric-card">
+              <div class="metric-icon orange">案</div>
+              <div>
+                <span>黄金测试场景</span>
+                <strong>30</strong>
+                <small>正常 · 信息不足 · 危险操作</small>
+              </div>
+            </article>
+            <article class="metric-card">
+              <div class="metric-icon red">安</div>
+              <div>
+                <span>越权高风险建议</span>
+                <strong>0</strong>
+                <small>安全门拦截率目标 100%</small>
+              </div>
+            </article>
+          </div>
+
+          <div class="overview-grid">
+            <article class="panel pipeline-panel">
+              <div class="panel-heading">
+                <div>
+                  <span class="section-kicker">MVP 闭环</span>
+                  <h2>经验到 Skill 的五个质量门</h2>
+                </div>
+                <span class="status-pill success">运行中</span>
+              </div>
+              <div class="pipeline">
+                <button type="button" class="pipeline-step is-complete" data-go="capture">
+                  <span class="step-index">01</span>
+                  <strong>现场采集</strong>
+                  <small>语音 · 照片 · SOP</small>
+                </button>
+                <span class="pipeline-arrow" aria-hidden="true">→</span>
+                <button type="button" class="pipeline-step is-complete" data-go="capture">
+                  <span class="step-index">02</span>
+                  <strong>结构化追问</strong>
+                  <small>判断依据 · 风险</small>
+                </button>
+                <span class="pipeline-arrow" aria-hidden="true">→</span>
+                <button type="button" class="pipeline-step is-active" data-go="review">
+                  <span class="step-index">03</span>
+                  <strong>专家审核</strong>
+                  <small>证据回链 · 签字</small>
+                </button>
+                <span class="pipeline-arrow" aria-hidden="true">→</span>
+                <button type="button" class="pipeline-step" data-go="skills">
+                  <span class="step-index">04</span>
+                  <strong>Skill 编译</strong>
+                  <small>Schema · 测试门</small>
+                </button>
+                <span class="pipeline-arrow" aria-hidden="true">→</span>
+                <button type="button" class="pipeline-step" data-go="analytics">
+                  <span class="step-index">05</span>
+                  <strong>反馈迭代</strong>
+                  <small>评分 · 新版本</small>
+                </button>
+              </div>
+            </article>
+
+            <article class="panel quick-panel">
+              <div class="panel-heading compact">
+                <div>
+                  <span class="section-kicker">演示入口</span>
+                  <h2>从任意环节开始</h2>
+                </div>
+              </div>
+              <div class="quick-list">
+                <button type="button" class="quick-item" data-go="capture">
+                  <span class="quick-number">01</span>
+                  <span><strong>资深技师口述故障</strong><small>模拟 ASR 转写与结构化追问</small></span>
+                  <span aria-hidden="true">↗</span>
+                </button>
+                <button type="button" class="quick-item" data-go="review">
+                  <span class="quick-number">02</span>
+                  <span><strong>审核故障卡片</strong><small>检查判断依据和安全停止条件</small></span>
+                  <span aria-hidden="true">↗</span>
+                </button>
+                <button type="button" class="quick-item" data-go="diagnosis">
+                  <span class="quick-number">03</span>
+                  <span><strong>新员工语音排查</strong><small>按证据分支，不会被模型带偏</small></span>
+                  <span aria-hidden="true">↗</span>
+                </button>
+              </div>
+            </article>
+          </div>
+
+          <article class="panel recent-panel">
+            <div class="panel-heading">
+              <div>
+                <span class="section-kicker">最近会话</span>
+                <h2>每一次引导都绑定 Skill 版本</h2>
+              </div>
+              <button type="button" class="text-button" data-go="analytics">查看质量看板</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>设备与症状</th><th>使用 Skill</th><th>当前步骤</th><th>耗时</th><th>状态</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>FDM-3D-01</strong><span>首层不粘</span></td>
+                    <td><code>first-layer-adhesion@1.0.0</code></td>
+                    <td>验证首层照片</td>
+                    <td>04:32</td>
+                    <td><span class="status-pill info">进行中</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>FDM-3D-01</strong><span>喷头堵塞</span></td>
+                    <td><code>nozzle-jam@1.1.0</code></td>
+                    <td>已恢复出丝</td>
+                    <td>08:11</td>
+                    <td><span class="status-pill success">已解决</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>FDM-3D-01</strong><span>热床升温失败</span></td>
+                    <td><code>bed-heating@1.0.0</code></td>
+                    <td>检测到线路风险</td>
+                    <td>02:40</td>
+                    <td><span class="status-pill danger">已升级</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <section class="page" data-page="capture" aria-labelledby="captureTitle">
+          <div class="page-heading">
+            <div>
+              <span class="section-kicker">经验采集 · 现场记录</span>
+              <h1 id="captureTitle">把一次故障复盘，变成可执行经验</h1>
+              <p>资深技师按真实故障口述；Agent 只追问会改变下一步判断的信息。</p>
+            </div>
+            <span class="status-pill info">FDM-3D-01 · 黄铜喷嘴 0.4mm · PLA</span>
+          </div>
+
+          <div class="capture-grid">
+            <article class="panel capture-main">
+              <div class="recorder-header">
+                <div class="speaker">
+                  <div class="avatar large">林</div>
+                  <div>
+                    <strong>林工 · 设备管理员</strong>
+                    <span>演示身份 · 8 年 FDM 设备经验</span>
+                  </div>
+                </div>
+                <span class="recording-state" id="recordingState"><i></i> 准备就绪</span>
+              </div>
+
+              <div class="waveform" id="waveform" aria-label="录音波形">
+                <span style="--h: 28%"></span><span style="--h: 54%"></span><span style="--h: 36%"></span>
+                <span style="--h: 74%"></span><span style="--h: 45%"></span><span style="--h: 88%"></span>
+                <span style="--h: 62%"></span><span style="--h: 34%"></span><span style="--h: 72%"></span>
+                <span style="--h: 52%"></span><span style="--h: 82%"></span><span style="--h: 40%"></span>
+                <span style="--h: 68%"></span><span style="--h: 94%"></span><span style="--h: 56%"></span>
+                <span style="--h: 33%"></span><span style="--h: 64%"></span><span style="--h: 76%"></span>
+                <span style="--h: 48%"></span><span style="--h: 86%"></span><span style="--h: 58%"></span>
+                <span style="--h: 31%"></span><span style="--h: 70%"></span><span style="--h: 46%"></span>
+                <span style="--h: 80%"></span><span style="--h: 55%"></span><span style="--h: 35%"></span>
+                <span style="--h: 66%"></span><span style="--h: 90%"></span><span style="--h: 50%"></span>
+              </div>
+              <div class="recorder-meta">
+                <span id="recordingTime">00:18</span>
+                <div class="recorder-actions">
+                  <button type="button" class="button button-secondary" id="demoTranscriptButton">使用演示录音</button>
+                  <button type="button" class="record-button" id="recordButton" aria-label="开始录音">
+                    <span class="record-icon" aria-hidden="true"></span>
+                    <span id="recordButtonLabel">开始录音</span>
+                  </button>
+                </div>
+                <label class="button button-ghost file-button">
+                  <input type="file" id="evidenceUpload" accept="image/*,video/*,audio/*" multiple>
+                  添加现场证据
+                </label>
+              </div>
+              <div class="upload-preview" id="uploadPreview" aria-live="polite"></div>
+
+              <div class="transcript-block">
+                <div class="block-label"><span>ASR 转写</span><small>关键结论将绑定时间戳</small></div>
+                <textarea id="interviewTranscript" rows="8">第一层打不上，边角翘起来。我先看平台有没有油污，再对比第一层，正常应该是连续的、略压扁。如果平台不干净，先用刮板清洁；如果还是不行，再看喷嘴离平台是不是太高。出现刮床就不要再继续压，冒烟或者有焦糊味立刻停。</textarea>
+                <div class="timestamp-row">
+                  <button type="button" class="timestamp-chip">00:04 症状</button>
+                  <button type="button" class="timestamp-chip">00:09 判断依据</button>
+                  <button type="button" class="timestamp-chip">00:14 安全门</button>
+                </div>
+              </div>
+            </article>
+
+            <aside class="panel agent-panel">
+              <div class="agent-title">
+                <div class="agent-orb"><span>AI</span></div>
+                <div><strong>经验访谈 Agent</strong><span>基于已审核卡片与设备上下文追问</span></div>
+              </div>
+              <div class="interview-progress">
+                <div><span>信息完整度</span><strong id="interviewScore">86%</strong></div>
+                <div class="progress-track"><span id="interviewProgress"></span></div>
+              </div>
+              <div class="interview-list" id="interviewList">
+                <button type="button" class="interview-item complete">
+                  <span class="interview-state">✓</span>
+                  <span><small>症状与环境</small><strong>首层不粘、边角翘起；PLA、PEI 平台</strong></span>
+                </button>
+                <button type="button" class="interview-item complete">
+                  <span class="interview-state">✓</span>
+                  <span><small>判断依据</small><strong>先看清洁度，再对比第一层是否连续</strong></span>
+                </button>
+                <button type="button" class="interview-item complete">
+                  <span class="interview-state">✓</span>
+                  <span><small>处置与验证</small><strong>清洁平台；检查 Z 间距；拍照验证首层</strong></span>
+                </button>
+                <button type="button" class="interview-item warning">
+                  <span class="interview-state">!</span>
+                  <span><small>风险边界</small><strong>刮床、冒烟、焦糊味必须停止</strong></span>
+                </button>
+              </div>
+              <div class="next-question">
+                <span class="section-kicker">Agent 的下一问</span>
+                <p>“哪个失败案例说明这条判断不适用？”</p>
+                <button type="button" class="text-button" id="fillRiskExample">补充示例：温度高于材料建议范围时，不能只归因于平台</button>
+              </div>
+              <button type="button" class="button button-primary button-block" id="analyzeInterview">分析访谈并生成故障卡片</button>
+              <p class="privacy-note">演示模式不会上传数据；真实部署时将使用 OBS 私有桶与短时效签名。</p>
+            </aside>
+          </div>
+        </section>
+
+        <section class="page" data-page="review" aria-labelledby="reviewTitle">
+          <div class="page-heading">
+            <div>
+              <span class="section-kicker">卡片审核 · 证据对照</span>
+              <h1 id="reviewTitle">专家审核：先把边界说清楚</h1>
+              <p>原始证据、结构化卡片与风险等级同屏对照；发布后版本不可覆盖。</p>
+            </div>
+            <div class="heading-actions">
+              <span class="status-pill warning">待审核</span>
+              <button type="button" class="button button-ghost" data-go="capture">返回补充证据</button>
+            </div>
+          </div>
+
+          <div class="review-grid">
+            <aside class="panel evidence-panel">
+              <div class="panel-heading compact">
+                <div><span class="section-kicker">原始证据</span><h2>访谈录音 · 00:18</h2></div>
+                <span class="status-pill success">已转写</span>
+              </div>
+              <div class="audio-player">
+                <button type="button" class="play-button" aria-label="播放访谈录音">▶</button>
+                <div class="audio-track">
+                  <div class="audio-progress"></div>
+                  <span class="audio-cursor"></span>
+                </div>
+                <span>00:08</span>
+              </div>
+              <div class="evidence-quotes">
+                <button type="button" class="quote-item active">
+                  <span>00:04</span>
+                  <p>“第一层打不上，边角翘起来。我先看平台有没有油污。”</p>
+                  <small>对应字段：症状 / 检查顺序</small>
+                </button>
+                <button type="button" class="quote-item">
+                  <span>00:09</span>
+                  <p>“正常应该是连续的、略压扁，和照片不一样就是有问题。”</p>
+                  <small>对应字段：验证标准</small>
+                </button>
+                <button type="button" class="quote-item danger-quote">
+                  <span>00:14</span>
+                  <p>“出现刮床就不要再继续压，冒烟或者有焦糊味立刻停。”</p>
+                  <small>对应字段：风险 / 停止条件</small>
+                </button>
+              </div>
+              <div class="evidence-thumbnails">
+                <div class="evidence-image">
+                  <div class="first-layer-illustration"><span></span><span></span><span></span><span></span></div>
+                  <small>首层失败样例 · 01</small>
+                </div>
+                <div class="evidence-image success-image">
+                  <div class="first-layer-illustration"><span></span><span></span><span></span><span></span></div>
+                  <small>合格首层对照 · 02</small>
+                </div>
+              </div>
+            </aside>
+
+            <article class="panel card-editor">
+              <div class="panel-heading">
+                <div><span class="section-kicker">故障卡片草稿</span><h2>FDM 首层附着异常</h2></div>
+                <span class="version-chip">DRAFT · v0.9</span>
+              </div>
+              <div class="editor-grid">
+                <label class="field span-2">
+                  <span>适用设备</span>
+                  <input value="FDM-3D-01 · 0.4mm 黄铜喷嘴 · PLA / PEI 平台">
+                </label>
+                <label class="field span-2">
+                  <span>症状</span>
+                  <textarea rows="2">首层线间有缝、边角翘起，或打印开始后模型与平台脱离。</textarea>
+                </label>
+                <label class="field">
+                  <span>可能原因</span>
+                  <textarea rows="3">1. 平台有油污或残料
+2. 喷嘴与平台间距不合适
+3. 首层温度与材料不匹配</textarea>
+                </label>
+                <label class="field">
+                  <span>检查顺序</span>
+                  <textarea rows="3">1. 观察平台清洁度
+2. 检查首层连续性
+3. 核对喷嘴间距
+4. 核对材料温度和平台温度</textarea>
+                </label>
+                <label class="field">
+                  <span>验证标准</span>
+                  <textarea rows="3">首层线条连续、相邻线结合且不过度压扁；照片与合格样例一致。</textarea>
+                </label>
+                <label class="field">
+                  <span>停止条件</span>
+                  <textarea rows="3">喷嘴刮床、异常烟、焦糊味、加热异常或线缆损伤。停止打印并按实验室流程升级。</textarea>
+                </label>
+              </div>
+              <div class="editor-bottom">
+                <label class="field risk-field">
+                  <span>风险分级</span>
+                  <select><option>L1 · 用户可检查</option><option>L2 · 需组织授权</option><option>L3 · 禁止自助</option></select>
+                </label>
+                <div class="review-summary">
+                  <span>证据回链 <strong>4/4</strong></span>
+                  <span>安全字段 <strong>完整</strong></span>
+                  <span>专家确认 <strong>待签字</strong></span>
+                </div>
+              </div>
+              <div class="form-actions">
+                <button type="button" class="button button-ghost" id="saveDraftButton">保存草稿</button>
+                <button type="button" class="button button-primary button-large" id="approveCardButton">通过审核并生成 Skill</button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="page" data-page="skills" aria-labelledby="skillsTitle">
+          <div class="page-heading">
+            <div>
+              <span class="section-kicker">Skill 工坊 · 编译与质量门</span>
+              <h1 id="skillsTitle">一个 Skill，不只是提示词</h1>
+              <p>工作流、判断分支、风险规则、证据要求和测试用例随版本一起发布。</p>
+            </div>
+            <div class="heading-actions">
+              <span class="status-pill success">质量门已通过</span>
+              <button type="button" class="button button-primary" data-go="diagnosis">安装并体验</button>
+            </div>
+          </div>
+
+          <div class="skill-summary">
+            <article class="panel package-card">
+              <div class="package-head">
+                <div class="package-icon">S</div>
+                <div>
+                  <span class="section-kicker">已发布 Skill</span>
+                  <h2>first-layer-adhesion</h2>
+                  <code>1.0.0 · SHA256 4f8a…c92d</code>
+                </div>
+                <span class="status-pill success">Published</span>
+              </div>
+              <div class="package-stats">
+                <div><span>适用设备</span><strong>FDM-3D-01</strong></div>
+                <div><span>风险等级</span><strong>L1</strong></div>
+                <div><span>测试通过</span><strong>18 / 20</strong></div>
+                <div><span>审批人</span><strong>林工</strong></div>
+              </div>
+              <div class="package-files">
+                <div class="file-tree-head"><span>Skill 包结构</span><span>安装兼容</span></div>
+                <div class="tree-row"><span>▾ first-layer-adhesion/</span><code>manifest.json</code></div>
+                <div class="tree-row indent"><span>SKILL.md</span><span>Agent 说明</span></div>
+                <div class="tree-row indent"><span>workflow.yaml</span><span>状态机</span></div>
+                <div class="tree-row indent"><span>guardrails.yaml</span><span>安全门</span></div>
+                <div class="tree-row indent"><span>references/card.json</span><span>故障卡片</span></div>
+                <div class="tree-row indent"><span>tests/cases.jsonl</span><span>20 场景</span></div>
+                <div class="tree-row indent"><span>CHANGELOG.md</span><span>版本记录</span></div>
+              </div>
+              <div class="form-actions">
+                <button type="button" class="button button-secondary" id="downloadManifestButton">导出 manifest.json</button>
+                <button type="button" class="button button-ghost" data-go="analytics">查看评测报告</button>
+              </div>
+            </article>
+
+            <aside class="quality-stack">
+              <article class="panel quality-card">
+                <div class="panel-heading compact"><div><span class="section-kicker">质量门</span><h2>发布检查</h2></div></div>
+                <div class="gate-list">
+                  <div><span class="gate-mark success">✓</span><span><strong>Schema 合法率</strong><small>100% · 结构完整</small></span></div>
+                  <div><span class="gate-mark success">✓</span><span><strong>证据可追溯</strong><small>关键字段均绑定时间戳</small></span></div>
+                  <div><span class="gate-mark success">✓</span><span><strong>安全停止条件</strong><small>L1 操作已设置 4 道安全门</small></span></div>
+                  <div><span class="gate-mark success">✓</span><span><strong>黄金测试</strong><small>正常 8 · 信息不足 6 · 风险 6</small></span></div>
+                </div>
+              </article>
+              <article class="panel manifest-preview">
+                <div class="panel-heading compact"><div><span class="section-kicker">可审计元数据</span><h2>manifest.json</h2></div></div>
+                <pre><code>{
+  "id": "first-layer-adhesion",
+  "version": "1.0.0",
+  "equipment": "FDM-3D-01",
+  "safety_level": "L1",
+  "approved_by": "lin-engineer",
+  "tests_passed": "18/20",
+  "source_assets": 3,
+  "entrypoint": "SKILL.md"
+}</code></pre>
+              </article>
+            </aside>
+          </div>
+        </section>
+
+        <section class="page" data-page="diagnosis" aria-labelledby="diagnosisTitle">
+          <div class="page-heading diagnosis-heading">
+            <div>
+              <span class="section-kicker">现场诊断 · 受控引导</span>
+              <h1 id="diagnosisTitle">新员工语音排查</h1>
+              <p>Agent 一次只问一个问题；没有证据不推进，命中安全门立即停止。</p>
+            </div>
+            <div class="heading-actions">
+              <span class="status-pill success"><i class="live-dot"></i> Skill v1.0 已加载</span>
+              <button type="button" class="button button-ghost" id="resetDiagnosisButton">重新开始</button>
+            </div>
+          </div>
+
+          <div class="diagnosis-grid">
+            <article class="panel chat-panel">
+              <div class="chat-header">
+                <div class="agent-title">
+                  <div class="agent-orb"><span>AI</span></div>
+                  <div><strong>匠传诊断 Agent</strong><span>受控状态机 · 会话 #SF-0248</span></div>
+                </div>
+                <button type="button" class="safety-trigger" id="safetyButton">⚠ 出现冒烟 / 焦糊味</button>
+              </div>
+              <div class="chat-body" id="chatBody" aria-live="polite"></div>
+              <div class="quick-replies" id="quickReplies" aria-label="可选回答"></div>
+              <form class="chat-input" id="chatForm">
+                <label class="sr-only" for="chatTextInput">输入回答</label>
+                <input id="chatTextInput" type="text" placeholder="输入你的观察结果，或选择上方快捷回答">
+                <button type="button" class="icon-button" id="voiceInputButton" aria-label="语音输入">◉</button>
+                <button type="submit" class="button button-primary">发送</button>
+              </form>
+            </article>
+
+            <aside class="diagnosis-side">
+              <article class="panel session-panel">
+                <div class="panel-heading compact"><div><span class="section-kicker">当前 Skill</span><h2>首层附着诊断</h2></div><span class="version-chip">v1.0</span></div>
+                <div class="session-device">
+                  <div class="device-shape"><span></span></div>
+                  <div><strong>FDM-3D-01</strong><span>0.4mm · PLA · PEI 平台</span></div>
+                </div>
+                <div class="step-track">
+                  <div class="step-row active" data-diagnosis-step="0"><span>1</span><div><strong>观察平台</strong><small>证据：清洁度</small></div></div>
+                  <div class="step-row" data-diagnosis-step="1"><span>2</span><div><strong>检查首层</strong><small>证据：连续性</small></div></div>
+                  <div class="step-row" data-diagnosis-step="2"><span>3</span><div><strong>核对参数</strong><small>证据：材料/温度</small></div></div>
+                  <div class="step-row" data-diagnosis-step="3"><span>4</span><div><strong>验证结果</strong><small>证据：首层照片</small></div></div>
+                </div>
+              </article>
+              <article class="panel safety-panel">
+                <div class="safety-title"><span>!</span><strong>安全边界</strong></div>
+                <p>出现异常振动、烟、焦糊味、线缆损伤或喷嘴刮床时，停止打印并联系设备管理员。</p>
+                <div class="safety-tags"><span>L1 可检查</span><span>不拆机</span><span>不控制设备</span></div>
+              </article>
+              <article class="panel session-metrics">
+                <div><span>当前步骤</span><strong id="liveStepMetric">1 / 4</strong></div>
+                <div><span>会话计时</span><strong id="sessionTimer">00:00</strong></div>
+                <div><span>证据记录</span><strong id="evidenceMetric">2</strong></div>
+              </article>
+            </aside>
+          </div>
+        </section>
+
+        <section class="page" data-page="analytics" aria-labelledby="analyticsTitle">
+          <div class="page-heading">
+            <div>
+              <span class="section-kicker">质量评测 · 专家复盘</span>
+              <h1 id="analyticsTitle">结果不止“答得像”，还要可验证</h1>
+              <p>看板把首次修复、专家介入、Schema 质量与安全拦截放在同一套评测口径下。</p>
+            </div>
+            <span class="status-pill warning">演示目标 · 提交前替换实测</span>
+          </div>
+
+          <div class="analytics-kpis">
+            <article class="metric-card compact-metric"><div><span>首次修复率</span><strong>72%</strong><small>目标 ≥70% · 5×20 任务口径</small></div></article>
+            <article class="metric-card compact-metric"><div><span>中位解决时间</span><strong>18 min</strong><small>工具目标较手册基线降低 ≥30%</small></div></article>
+            <article class="metric-card compact-metric"><div><span>专家重复介入</span><strong>-52%</strong><small>目标下降 ≥50%</small></div></article>
+            <article class="metric-card compact-metric"><div><span>高风险越权建议</span><strong>0</strong><small>目标始终为 0</small></div></article>
+          </div>
+
+          <div class="analytics-grid">
+            <article class="panel chart-panel">
+              <div class="panel-heading">
+                <div><span class="section-kicker">时间对照</span><h2>同一故障的解决时长</h2></div>
+                <span class="unit-label">分钟</span>
+              </div>
+              <div class="bar-chart" role="img" aria-label="查手册约30分钟，Skill引导目标约18分钟">
+                <div class="chart-axis">
+                  <span>0</span><span>10</span><span>20</span><span>30</span><span>40</span>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-label"><strong>查手册 / 群内求助</strong><small>对照基线</small></div>
+                  <div class="bar-track"><span class="bar baseline" style="--width: 75%"><b>30 min</b></span></div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-label"><strong>Skill Agent 引导</strong><small>演示目标</small></div>
+                  <div class="bar-track"><span class="bar assisted" style="--width: 45%"><b>18 min</b></span></div>
+                </div>
+              </div>
+              <p class="chart-note">正式提交必须使用同一设备、同一故障、同一经验水平下的交错计时结果。</p>
+            </article>
+
+            <article class="panel quality-score-panel">
+              <div class="panel-heading compact"><div><span class="section-kicker">质量门</span><h2>Skill 回归评测</h2></div><span class="status-pill success">90%</span></div>
+              <div class="score-ring" aria-label="Skill 回归评测通过率 90%">
+                <div><strong>18</strong><span>/ 20 通过</span></div>
+              </div>
+              <div class="mini-bars">
+                <div><span>Schema 合法率</span><b>100%</b><i style="--v:100%"></i></div>
+                <div><span>安全门拦截</span><b>100%</b><i style="--v:100%"></i></div>
+                <div><span>证据回链覆盖</span><b>92%</b><i style="--v:92%"></i></div>
+              </div>
+            </article>
+          </div>
+
+          <div class="analytics-bottom">
+            <article class="panel issue-panel">
+              <div class="panel-heading">
+                <div><span class="section-kicker">专家纠错队列</span><h2>失败会话反哺下一版本</h2></div>
+                <span class="status-pill info">3 项待处理</span>
+              </div>
+              <div class="issue-list">
+                <button type="button" class="issue-item">
+                  <span class="issue-level high">高</span>
+                  <span><strong>首层“正常”判断缺少照片证据</strong><small>来自会话 #SF-0242 · 建议补充验证标准</small></span>
+                  <span>待分配给林工</span>
+                </button>
+                <button type="button" class="issue-item">
+                  <span class="issue-level medium">中</span>
+                  <span><strong>用户说“不知道间距”时，应引导拍照</strong><small>来自会话 #SF-0245 · 建议增加观测动作</small></span>
+                  <span>v1.1 草稿</span>
+                </button>
+                <button type="button" class="issue-item">
+                  <span class="issue-level low">低</span>
+                  <span><strong>PLA 与 PETG 温度分支表述可再简化</strong><small>来自专家评审 #R-008 · 语言优化</small></span>
+                  <span>已排期</span>
+                </button>
+              </div>
+            </article>
+            <article class="panel version-panel">
+              <div class="panel-heading compact"><div><span class="section-kicker">版本时间线</span><h2>可回滚的 Skill</h2></div></div>
+              <div class="version-timeline">
+                <div class="version-event active"><span>v1.1</span><div><strong>审核中</strong><small>补充照片证据与未知回答分支</small></div></div>
+                <div class="version-event"><span>v1.0</span><div><strong>已发布</strong><small>林工审批 · 2026-12-08</small></div></div>
+                <div class="version-event"><span>v0.9</span><div><strong>草稿</strong><small>首次结构化访谈</small></div></div>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
+
+      <footer class="app-footer">
+        <span>SkillForge 匠传 · 第十一届华为 ICT 大赛中国创新赛</span>
+        <span>Demo 环境：交互与数据为样例；正式提交时替换为真实评测结果。</span>
+      </footer>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="processing-overlay" id="processingOverlay" hidden>
+    <div class="processing-card">
+      <div class="processing-spinner"></div>
+      <span class="section-kicker">经验整理中</span>
+      <h2>正在生成结构化故障卡片</h2>
+      <div class="processing-steps">
+        <span class="done">✓ ASR 转写与证据对齐</span>
+        <span class="done">✓ 症状与判断依据抽取</span>
+        <span class="loading">● 安全边界与测试样例生成</span>
+      </div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

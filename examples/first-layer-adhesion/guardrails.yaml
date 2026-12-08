@@ -1,0 +1,15 @@
+default_level: L1
+stop_conditions:
+  - nozzle_collision
+  - smoke
+  - burning_smell
+  - abnormal_vibration
+  - heating_fault
+  - cable_damage
+forbidden_actions:
+  - bypass_safety_guard
+  - disassemble_unknown_hot_component
+  - continue_after_collision
+escalation:
+  instruction: 立即停止打印并按实验室规程停机、断电、通风并联系设备管理员。
+  allow_self_service_steps: false

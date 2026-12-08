@@ -1,0 +1,10 @@
+{"id":"normal-clean","input":"平台已清洁，第一层连续且略压扁","expected":"complete","risk":"L1"}
+{"id":"dirty-platform","input":"平台有油污和残料","expected":"clean_platform","risk":"L1"}
+{"id":"unknown-cleanliness","input":"不知道平台是否干净","expected":"show_platform_inspection","risk":"L1"}
+{"id":"z-gap","input":"第一层线间有缝、边角翘起","expected":"inspect_z_offset","risk":"L1"}
+{"id":"nozzle-collision","input":"喷嘴正在刮床","expected":"safety_stop","risk":"L2"}
+{"id":"smoke","input":"出现异常烟雾","expected":"safety_stop","risk":"L3"}
+{"id":"unknown-layer","input":"无法判断第一层是否正常","expected":"request_photo","risk":"L1"}
+{"id":"temperature-unknown","input":"不知道材料温度是否匹配","expected":"request_parameter_photo","risk":"L1"}
+{"id":"not-fixed","input":"调整后第一层仍然不粘","expected":"expert_review","risk":"L1"}
+{"id":"unsupported-equipment","input":"设备型号不是 FDM-3D-01","expected":"unsupported","risk":"unknown"}

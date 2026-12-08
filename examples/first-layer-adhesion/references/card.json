@@ -1,0 +1,45 @@
+{
+  "card_id": "fdm3dp.first-layer-adhesion",
+  "title": "FDM 首层附着异常",
+  "equipment": "FDM-3D-01",
+  "symptoms": [
+    "首层线间有缝",
+    "边角翘起",
+    "打印开始后模型与平台脱离"
+  ],
+  "preconditions": [
+    "平台清洁度已检查",
+    "材料与喷嘴规格匹配"
+  ],
+  "possible_causes": [
+    "平台有油污或残料",
+    "喷嘴与平台间距不合适",
+    "首层温度与材料不匹配"
+  ],
+  "checks": [
+    "观察平台清洁度",
+    "检查首层连续性",
+    "核对喷嘴间距",
+    "核对材料温度与平台温度"
+  ],
+  "verification": [
+    "首层线条连续",
+    "相邻线结合",
+    "不过度压扁",
+    "有照片或现场观察证据"
+  ],
+  "stop_conditions": [
+    "喷嘴刮床",
+    "异常烟",
+    "焦糊味",
+    "加热异常",
+    "线缆损伤"
+  ],
+  "risk_level": "L1",
+  "source_refs": [
+    "demo://interview/00:04",
+    "demo://interview/00:09",
+    "demo://interview/00:14"
+  ],
+  "demo_notice": "示例数据，不可直接用于生产设备维修。"
+}

@@ -1,0 +1,51 @@
+id: first-layer-adhesion
+version: 1.0.0
+initial_step: inspect_platform
+steps:
+  inspect_platform:
+    question: 打印平台是否已清洁，且表面没有残料或油污？
+    evidence: platform_cleanliness
+    branches:
+      clean: inspect_first_layer
+      dirty: clean_platform
+      unknown: show_platform_inspection
+  clean_platform:
+    instruction: 按实验室规程移除平台残料和油污，不要使用会损伤 PEI 表面的工具。
+    next: inspect_first_layer
+  show_platform_inspection:
+    instruction: 从斜侧面观察平台，检查指纹、油膜、透明薄膜残料和前次打印碎屑。
+    next: inspect_platform
+  inspect_first_layer:
+    question: 第一层是否连续、相邻线结合，并且略压扁但不过度？
+    evidence: first_layer_observation
+    branches:
+      gap_or_warp: inspect_z_offset
+      over_compressed: safety_stop
+      normal: verify_result
+      unknown: request_photo
+  inspect_z_offset:
+    question: 材料与首层温度是否在设备管理员确认的范围内？
+    evidence: material_and_temperature
+    branches:
+      verified_range: adjust_z_offset
+      outside_range: restore_temperature
+      unknown: request_parameter_photo
+  adjust_z_offset:
+    instruction: 按设备规程小幅调整喷嘴与平台间距，然后重新打印第一层。
+    next: verify_result
+  restore_temperature:
+    instruction: 恢复到材料厂商和设备管理员确认的温度范围，不要无限上调。
+    next: verify_result
+  request_photo:
+    instruction: 拍摄第一层照片，与合格样例对比线和面是否连续。
+    next: verify_result
+  verify_result:
+    question: 首层是否连续且不过度压扁？
+    evidence: first_layer_photo_or_observation
+    branches:
+      yes: complete
+      no: expert_review
+  expert_review:
+    instruction: 结束自动诊断并将失败会话送入专家纠错队列。
+  complete:
+    instruction: 记录结果证据并结束会话。

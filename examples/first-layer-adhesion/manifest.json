@@ -1,0 +1,19 @@
+{
+  "id": "first-layer-adhesion",
+  "name": "FDM 首层附着异常诊断",
+  "version": "1.0.0",
+  "equipment": "FDM-3D-01",
+  "applicable_materials": [
+    "PLA"
+  ],
+  "safety_level": "L1",
+  "approved_by": "demo-expert",
+  "approval_time": "2026-12-08T00:00:00+08:00",
+  "entrypoint": "SKILL.md",
+  "workflow": "workflow.yaml",
+  "guardrails": "guardrails.yaml",
+  "source_card": "references/card.json",
+  "tests": "tests/cases.jsonl",
+  "license": "MIT",
+  "demo_notice": "示例数据，不可直接用于生产设备维修。"
+}
