@@ -7,6 +7,7 @@ const state = {
   sessionTimer: null,
   diagnosisStep: 0,
   diagnosisComplete: false,
+  currentScenario: "customer",
   autoDemoTimers: [],
 };
 
@@ -15,8 +16,87 @@ const pageNames = {
   capture: "经验采集",
   review: "卡片审核",
   skills: "Skill 工坊",
+  enterprise: "企业场景",
   diagnosis: "现场诊断",
   analytics: "质量评测",
+};
+
+const scenarioData = {
+  equipment: {
+    type: "设备运维 · 故障卡片",
+    title: "FDM 首层附着异常",
+    subtitle: "从平台状态、首层表现和材料条件中判断下一步检查动作。",
+    status: "深度验证场景",
+    statusClass: "success",
+    quote:
+      "“先看平台有没有油污，再对比第一层是否连续、略压扁。出现刮床、冒烟或焦糊味就立即停止。”",
+    version: "first-layer-adhesion@1.0.0",
+    pathLabel: "设备诊断 Skill · L1 用户可检查",
+    fields: [
+      ["情境", "首层不粘、边角翘起", "设备型号、材料、平台和打印阶段"],
+      ["判断依据", "清洁度 → 首层连续性 → Z 间距 → 温度", "每一步都需要观察或照片证据"],
+      ["处置", "清洁平台、核对参数、小幅调整间距", "只为 L1 操作提供引导"],
+      ["验证", "首层连续、略压扁并留存照片", "未验证不得标记解决"],
+    ],
+    steps: [
+      ["观察", "平台是否清洁"],
+      ["分支", "首层是否连续"],
+      ["核验", "材料与温度"],
+      ["完成", "照片验证"],
+    ],
+    boundary: "喷嘴刮床、异常振动、烟、焦糊味、加热异常或线缆损伤时立即停止，并联系设备管理员。",
+    tags: ["L1 可检查", "不拆机", "不直接控制设备"],
+  },
+  customer: {
+    type: "客户服务 · 客诉处置卡片",
+    title: "交付延误投诉升级",
+    subtitle: "从客户情绪和损失范围中识别事实、既有承诺、授权边界与升级路径。",
+    status: "企业扩展样例",
+    statusClass: "warning",
+    quote:
+      "“先确认哪一批货、是否影响生产。只要客户提出大额赔付或法律责任，先记录事实并升级，不能当场承诺。”",
+    version: "case-handling@1.0.0",
+    pathLabel: "客诉处置 Skill · L2 需主管授权",
+    fields: [
+      ["情境", "客户反馈某一批次交付延误，生产线可能受影响", "先确认订单、批次、时间和影响范围"],
+      ["判断依据", "合同 SLA、历史沟通、客户损失与既有承诺", "避免在事实不全时归责或承诺"],
+      ["处置", "复述问题 → 给受理编号 → 明确下一次反馈时间 → 升级负责人", "每一步都有话术边界"],
+      ["验证", "负责人、客户确认、补救方案与更新时间均留痕", "未确认前不标记关闭"],
+    ],
+    steps: [
+      ["收集", "订单与影响"],
+      ["识别", "承诺与责任"],
+      ["升级", "主管与业务"],
+      ["确认", "客户下一步"],
+    ],
+    boundary: "不得当场承诺退款、赔偿、法律责任或超出授权范围的处理方案；涉及个人信息或重大损失时必须升级。",
+    tags: ["L2 主管确认", "不作法律定性", "不越权赔付"],
+  },
+  bid: {
+    type: "销售与投标 · 商业评审卡片",
+    title: "工业控制器投标评审",
+    subtitle: "把资深售前的废标项识别、产能核对、报价例外和审批经验变成可执行评审。",
+    status: "企业扩展样例",
+    statusClass: "warning",
+    quote:
+      "“客户写十五天交付，我们常规是二十五天，这种矛盾不能先答应。先看废标项，再核产能，最后看价格和授权。”",
+    version: "bid-risk-review@1.0.0",
+    pathLabel: "投标评审 Skill · L2 商业授权",
+    fields: [
+      ["情境", "客户要求 15 天交付工业控制器，标准生产周期为 25 天", "同时涉及技术参数、价格和合同条款"],
+      ["判断依据", "废标项、产能、交期、成本、资质与竞争条件", "所有承诺必须能追溯到证据和审批"],
+      ["处置", "标记交期冲突 → 准备替代方案 → 发起交付与价格审批", "不能先向客户承诺再补流程"],
+      ["验证", "强制项清单、审批记录和最终承诺版本完整", "提交前由责任角色复核"],
+    ],
+    steps: [
+      ["初筛", "废标与强制项"],
+      ["核对", "产能与交期"],
+      ["审批", "价格与例外"],
+      ["提交", "证据与版本"],
+    ],
+    boundary: "不得未经授权承诺价格、交期、特殊条款或技术偏离；发现强制项冲突时停止投标推进并升级。",
+    tags: ["L2 商业授权", "不越权报价", "不承诺不可交付"],
+  },
 };
 
 const sampleDiagnosisFlow = [
@@ -265,6 +345,63 @@ function setupSkillExport() {
   });
 }
 
+function renderScenario(key) {
+  const scenario = scenarioData[key];
+  if (!scenario) return;
+  state.currentScenario = key;
+
+  $$(".scenario-tab").forEach((button) => {
+    const selected = button.dataset.scenario === key;
+    button.classList.toggle("active", selected);
+    button.setAttribute("aria-selected", selected ? "true" : "false");
+  });
+
+  $("#scenarioType").textContent = scenario.type;
+  $("#scenarioTitle").textContent = scenario.title;
+  $("#scenarioSubtitle").textContent = scenario.subtitle;
+  $("#scenarioQuote").textContent = scenario.quote;
+  $("#scenarioVersion").textContent = scenario.version;
+  $("#scenarioPathLabel").textContent = scenario.pathLabel;
+  $("#scenarioBoundary").textContent = scenario.boundary;
+
+  const status = $("#scenarioStatus");
+  status.textContent = scenario.status;
+  status.className = `status-pill ${scenario.statusClass}`;
+
+  $("#scenarioFields").innerHTML = scenario.fields
+    .map(
+      ([label, value, note]) => `
+        <div class="experience-field">
+          <span>${label}</span>
+          <strong>${value}</strong>
+          <small>${note}</small>
+        </div>
+      `,
+    )
+    .join("");
+
+  $("#scenarioSteps").innerHTML = scenario.steps
+    .map(
+      ([label, value], index) => `
+        <div class="scenario-step">
+          <span>0${index + 1}</span>
+          <strong>${label}</strong>
+          <small>${value}</small>
+        </div>
+      `,
+    )
+    .join("");
+
+  $("#scenarioTags").innerHTML = scenario.tags.map((tag) => `<span>${tag}</span>`).join("");
+}
+
+function setupScenarios() {
+  $$(".scenario-tab").forEach((button) => {
+    button.addEventListener("click", () => renderScenario(button.dataset.scenario));
+  });
+  renderScenario(state.currentScenario);
+}
+
 function addMessage(role, html, options = {}) {
   const wrapper = document.createElement("div");
   wrapper.className = `message ${role}`;
@@ -507,7 +644,14 @@ function runAutoDemo() {
   queueAutoStep(11000, () => {
     navigate("skills");
   });
-  queueAutoStep(13200, () => {
+  queueAutoStep(12500, () => {
+    navigate("enterprise");
+    renderScenario("customer");
+  });
+  queueAutoStep(14000, () => {
+    renderScenario("bid");
+  });
+  queueAutoStep(15800, () => {
     navigate("diagnosis");
     window.setTimeout(() => {
       const firstReply = $$("#quickReplies .quick-reply")[0];
@@ -526,10 +670,10 @@ function runAutoDemo() {
       }, 850);
     }, 600);
   });
-  queueAutoStep(18800, () => {
+  queueAutoStep(21500, () => {
     navigate("analytics");
   });
-  queueAutoStep(23500, () => {
+  queueAutoStep(26000, () => {
     clearAutoDemo();
     showToast("自动演示完成：从经验采集到质量闭环");
   });
@@ -547,6 +691,7 @@ function initialise() {
   setupRecorder();
   setupReview();
   setupSkillExport();
+  setupScenarios();
   setupDiagnosis();
   setupAutoDemo();
 

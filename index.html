@@ -38,6 +38,10 @@
           <span class="nav-icon" aria-hidden="true">▣</span>
           <span>Skill 工坊</span>
         </button>
+        <button type="button" class="nav-item" data-page="enterprise">
+          <span class="nav-icon" aria-hidden="true">企</span>
+          <span>企业场景</span>
+        </button>
         <button type="button" class="nav-item" data-page="diagnosis">
           <span class="nav-icon" aria-hidden="true">◎</span>
           <span>现场诊断</span>
@@ -215,6 +219,11 @@
                 <button type="button" class="quick-item" data-go="diagnosis">
                   <span class="quick-number">03</span>
                   <span><strong>新员工语音排查</strong><small>按证据分支，不会被模型带偏</small></span>
+                  <span aria-hidden="true">↗</span>
+                </button>
+                <button type="button" class="quick-item" data-go="enterprise">
+                  <span class="quick-number">04</span>
+                  <span><strong>查看企业场景</strong><small>客户投诉与投标评审如何复用同一机制</small></span>
                   <span aria-hidden="true">↗</span>
                 </button>
               </div>
@@ -543,6 +552,115 @@
 }</code></pre>
               </article>
             </aside>
+          </div>
+        </section>
+
+        <section class="page" data-page="enterprise" aria-labelledby="enterpriseTitle">
+          <div class="page-heading">
+            <div>
+              <span class="section-kicker">同一机制 · 多种企业经验</span>
+              <h1 id="enterpriseTitle">企业里的关键判断，不只发生在设备旁</h1>
+              <p>设备故障、客户投诉和投标评审共享同一套经验卡片、授权边界与版本机制。</p>
+            </div>
+            <span class="status-pill warning">Huawei ICT 赛题 1 · 扩展场景样例</span>
+          </div>
+
+          <div class="scenario-switcher" role="tablist" aria-label="企业经验场景">
+            <button type="button" class="scenario-tab" role="tab" aria-selected="false" data-scenario="equipment">
+              <span>设备运维</span>
+              <strong>首层附着异常</strong>
+              <small>深度验证场景</small>
+            </button>
+            <button type="button" class="scenario-tab active" role="tab" aria-selected="true" data-scenario="customer">
+              <span>客户服务</span>
+              <strong>交付延误投诉升级</strong>
+              <small>企业流程扩展样例</small>
+            </button>
+            <button type="button" class="scenario-tab" role="tab" aria-selected="false" data-scenario="bid">
+              <span>销售与投标</span>
+              <strong>交期与授权风险评审</strong>
+              <small>企业流程扩展样例</small>
+            </button>
+          </div>
+
+          <div class="enterprise-grid">
+            <article class="panel scenario-detail">
+              <div class="scenario-detail-head">
+                <div>
+                  <span class="section-kicker" id="scenarioType">客户服务 · 客诉处置卡片</span>
+                  <h2 id="scenarioTitle">交付延误投诉升级</h2>
+                  <p id="scenarioSubtitle">从客户情绪和损失范围中识别事实、承诺边界与升级路径。</p>
+                </div>
+                <span class="status-pill" id="scenarioStatus">扩展样例</span>
+              </div>
+
+              <blockquote class="scenario-quote" id="scenarioQuote">
+                “先确认哪一批货、是否影响生产。只要客户提出大额赔付或法律责任，先记录事实并升级，不能当场承诺。”
+              </blockquote>
+
+              <div class="experience-card">
+                <div class="experience-card-head">
+                  <span>EXPERIENCE CARD</span>
+                  <span id="scenarioVersion">case-handling@1.0.0</span>
+                </div>
+                <div class="experience-fields" id="scenarioFields"></div>
+              </div>
+
+              <div class="scenario-path">
+                <div class="scenario-path-head">
+                  <span class="section-kicker">执行路径</span>
+                  <span id="scenarioPathLabel">客户投诉 Skill · L2 授权边界</span>
+                </div>
+                <div class="scenario-steps" id="scenarioSteps"></div>
+              </div>
+            </article>
+
+            <aside class="enterprise-side">
+              <article class="panel common-structure">
+                <div class="panel-heading compact">
+                  <div><span class="section-kicker">跨场景复用</span><h2>统一经验结构</h2></div>
+                </div>
+                <div class="common-structure-list">
+                  <div><span>01</span><strong>情境触发</strong><small>角色、对象、业务影响</small></div>
+                  <div><span>02</span><strong>判断依据</strong><small>事实、历史承诺、制度</small></div>
+                  <div><span>03</span><strong>处置与验证</strong><small>下一步、完成证据</small></div>
+                  <div><span>04</span><strong>授权边界</strong><small>停止、升级、人工确认</small></div>
+                </div>
+              </article>
+
+              <article class="panel honor-panel">
+                <div class="panel-heading compact">
+                  <div><span class="section-kicker">华为 ICT 大赛技术底座</span><h2>从想法到上线</h2></div>
+                  <span class="status-pill success">CodeArts</span>
+                </div>
+                <div class="honor-cloud-grid">
+                  <span><strong>CodeArts</strong><small>需求 · 代码 · 部署</small></span>
+                  <span><strong>ASR / OCR</strong><small>口述与单据</small></span>
+                  <span><strong>ModelArts</strong><small>抽取 · 检索 · 评测</small></span>
+                  <span><strong>RDS / Redis</strong><small>版本与状态</small></span>
+                  <span><strong>OBS</strong><small>证据文件</small></span>
+                  <span><strong>FunctionGraph</strong><small>异步任务</small></span>
+                </div>
+              </article>
+
+              <article class="panel boundary-summary" id="scenarioBoundaryPanel">
+                <div class="boundary-summary-head"><span>!</span><strong>本场景的边界</strong></div>
+                <p id="scenarioBoundary"></p>
+                <div class="scenario-tags" id="scenarioTags"></div>
+              </article>
+            </aside>
+          </div>
+
+          <div class="enterprise-value">
+            <div>
+              <span class="section-kicker">项目价值</span>
+              <h2>把“每次都要找资深员工”变成可复用的组织能力</h2>
+            </div>
+            <div class="enterprise-value-items">
+              <span><strong>经验可复用</strong><small>跨新人、跨班次、跨岗位</small></span>
+              <span><strong>判断可追溯</strong><small>证据、来源、审批和版本</small></span>
+              <span><strong>风险可控制</strong><small>先设边界，再由 Agent 执行</small></span>
+            </div>
           </div>
         </section>
 
