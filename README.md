@@ -8,6 +8,10 @@ SkillForge 面向设备运维和技能传承场景。资深技师通过语音、
 
 ![SkillForge 工作台](screenshots/01-工作台.png)
 
+## 在线演示
+
+<https://ruiyi-yi.github.io/skillforge-jiangchuan/>
+
 ## 演示内容
 
 - 工作台：故障卡片、Skill、测试场景和安全指标；
